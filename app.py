@@ -30,7 +30,7 @@ def extractPDF(pdf):
         return text
 
 
-app = Flask(_name_)
+app = Flask(__name__)
 @app.route("/",methods=["GET","POST"])
 def home():
     if request.method == "POST":
@@ -56,5 +56,7 @@ def home():
     else:
         return render_template("home.html")    
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     app.run(debug=True,use_reloader=True)
+
+
